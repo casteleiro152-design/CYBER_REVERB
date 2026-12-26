@@ -1,0 +1,59 @@
+name: Compilar CYBER REVERB (Windows VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: VST3 Windows x64
+    runs-on: windows-2022     # incluye Visual Studio 2022 (MSVC) y CMake
+    timeout-minutes: 60
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Comprobar la estructura del proyecto
+        shell: pwsh
+        run: |
+          $required = 'CMakeLists.txt', 'Source/PluginProcessor.cpp', 'Source/PluginEditor.cpp',
+                      'Assets/background.png', 'Presets/01_80s_Gate_Snare.crpreset', 'instalar_plugin.bat'
+          foreach ($f in $required) {
+            if (-not (Test-Path $f)) { throw "Falta '$f'. Sube el CONTENIDO de la carpeta CYBER_REVERB a la raiz del repositorio." }
+          }
+
+      - name: Configurar CMake (descarga JUCE)
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Compilar Release x64
+        run: cmake --build build --config Release --target CyberReverb_VST3 --parallel
+
+      - name: Verificar el VST3 y preparar el paquete
+        shell: pwsh
+        run: |
+          $bundle = 'build/CyberReverb_artefacts/Release/VST3/CYBER REVERB.vst3'
+          $binary = "$bundle/Contents/x86_64-win/CYBER REVERB.vst3"
+          if (-not (Test-Path $binary -PathType Leaf)) { throw "No se ha generado el plugin: $binary" }
+
+          $bytes = [IO.File]::ReadAllBytes((Resolve-Path $binary))
+          if ($bytes.Length -lt 1MB) { throw "El binario es demasiado pequeno: $($bytes.Length) bytes" }
+          $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+          if ([BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw "El binario no es x64" }
+
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse -Force $bundle dist/
+          Copy-Item instalar_plugin.bat, LEEME.md dist/
+          if (-not (Test-Path 'dist/CYBER REVERB.vst3/Contents/x86_64-win/CYBER REVERB.vst3')) { throw "Paquete incompleto" }
+          Write-Host "OK: VST3 x64 generado ($($bytes.Length) bytes)"
+
+      - name: Publicar el Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: CYBER_REVERB_VST3_Windows_x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
