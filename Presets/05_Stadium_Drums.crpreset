@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Stadium Drums" version="1">
+  <PARAM id="hp" value="100"/>
+  <PARAM id="lp" value="10000"/>
+  <PARAM id="gate" value="0"/>
+  <PARAM id="thresh" value="-30"/>
+  <PARAM id="hold" value="500"/>
+  <PARAM id="release" value="800"/>
+  <PARAM id="predelay" value="55"/>
+  <PARAM id="size" value="95"/>
+  <PARAM id="decay" value="3.8"/>
+  <PARAM id="damp" value="48"/>
+  <PARAM id="mix" value="28"/>
+</CyberReverbPreset>

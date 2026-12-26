@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Big 80s Drums" version="1">
+  <PARAM id="hp" value="90"/>
+  <PARAM id="lp" value="11000"/>
+  <PARAM id="gate" value="1"/>
+  <PARAM id="thresh" value="-28"/>
+  <PARAM id="hold" value="320"/>
+  <PARAM id="release" value="220"/>
+  <PARAM id="predelay" value="28"/>
+  <PARAM id="size" value="85"/>
+  <PARAM id="decay" value="3.6"/>
+  <PARAM id="damp" value="45"/>
+  <PARAM id="mix" value="38"/>
+</CyberReverbPreset>

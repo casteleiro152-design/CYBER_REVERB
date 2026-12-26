@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="80s Synth Reverb" version="1">
+  <PARAM id="hp" value="250"/>
+  <PARAM id="lp" value="14000"/>
+  <PARAM id="gate" value="0"/>
+  <PARAM id="thresh" value="-30"/>
+  <PARAM id="hold" value="300"/>
+  <PARAM id="release" value="500"/>
+  <PARAM id="predelay" value="45"/>
+  <PARAM id="size" value="70"/>
+  <PARAM id="decay" value="4.2"/>
+  <PARAM id="damp" value="35"/>
+  <PARAM id="mix" value="40"/>
+</CyberReverbPreset>

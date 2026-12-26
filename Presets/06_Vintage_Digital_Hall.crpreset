@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Vintage Digital Hall" version="1">
+  <PARAM id="hp" value="150"/>
+  <PARAM id="lp" value="7500"/>
+  <PARAM id="gate" value="0"/>
+  <PARAM id="thresh" value="-30"/>
+  <PARAM id="hold" value="400"/>
+  <PARAM id="release" value="500"/>
+  <PARAM id="predelay" value="32"/>
+  <PARAM id="size" value="80"/>
+  <PARAM id="decay" value="3.2"/>
+  <PARAM id="damp" value="62"/>
+  <PARAM id="mix" value="30"/>
+</CyberReverbPreset>

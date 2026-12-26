@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Classic 1985" version="1">
+  <PARAM id="hp" value="130"/>
+  <PARAM id="lp" value="9000"/>
+  <PARAM id="gate" value="1"/>
+  <PARAM id="thresh" value="-25"/>
+  <PARAM id="hold" value="280"/>
+  <PARAM id="release" value="180"/>
+  <PARAM id="predelay" value="22"/>
+  <PARAM id="size" value="68"/>
+  <PARAM id="decay" value="2.6"/>
+  <PARAM id="damp" value="52"/>
+  <PARAM id="mix" value="34"/>
+</CyberReverbPreset>

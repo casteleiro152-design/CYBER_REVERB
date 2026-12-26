@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Phil Collins Style" version="1">
+  <PARAM id="hp" value="140"/>
+  <PARAM id="lp" value="9500"/>
+  <PARAM id="gate" value="1"/>
+  <PARAM id="thresh" value="-26"/>
+  <PARAM id="hold" value="380"/>
+  <PARAM id="release" value="60"/>
+  <PARAM id="predelay" value="8"/>
+  <PARAM id="size" value="90"/>
+  <PARAM id="decay" value="6.0"/>
+  <PARAM id="damp" value="30"/>
+  <PARAM id="mix" value="45"/>
+</CyberReverbPreset>

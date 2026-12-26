@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CyberReverbPreset name="Retro Snare" version="1">
+  <PARAM id="hp" value="220"/>
+  <PARAM id="lp" value="8500"/>
+  <PARAM id="gate" value="1"/>
+  <PARAM id="thresh" value="-22"/>
+  <PARAM id="hold" value="180"/>
+  <PARAM id="release" value="90"/>
+  <PARAM id="predelay" value="12"/>
+  <PARAM id="size" value="55"/>
+  <PARAM id="decay" value="2.2"/>
+  <PARAM id="damp" value="55"/>
+  <PARAM id="mix" value="32"/>
+</CyberReverbPreset>
